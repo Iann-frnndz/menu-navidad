@@ -1,0 +1,346 @@
+/* -------------------------------------------------------
+   MENÚ DE NAVIDAD · ART DÉCO
+   Cambia los colores principales desde estas variables.
+-------------------------------------------------------- */
+:root {
+  --gold: #d8b65c;
+  --gold-soft: #c8a95a;
+  --cream: #f4ead5;
+  --green-deep: #254A49;
+  --green-mid: #285044;
+  --green-pine: #34483f;
+  --burgundy: #713746;
+  --wine: #542d39;
+  --text-soft: rgba(244, 234, 213, .82);
+  --title-font: "Cormorant Garamond", Georgia, serif;
+  --body-font: "Montserrat", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--green-deep);
+  color: var(--cream);
+  font-family: var(--body-font);
+  font-weight: 300;
+}
+.menu-section {
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(5rem, 9vh, 7rem) clamp(1.5rem, 7vw, 7rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+.section-intro { background: var(--green-deep); }
+.section-starters { background: var(--green-mid); }
+.section-first { background: var(--burgundy); }
+.section-second { background: var(--green-pine); }
+.section-dessert { background: var(--wine); }
+.section-more { background: var(--green-deep); }
+
+.section-content {
+  width: min(760px, 100%);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+h1, h2, h3, .signature {
+  font-family: var(--title-font);
+  color: var(--gold);
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(3.5rem, 10vw, 7.7rem);
+  line-height: .92;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  margin: .6rem 0;
+}
+h1 span { display: block; font-size: 1.12em; }
+h2 {
+  font-size: clamp(3rem, 7vw, 5.7rem);
+  line-height: 1;
+  margin: .4rem 0 1rem;
+}
+.more-title {
+  max-width: 720px;
+  margin-inline: auto;
+  text-transform: uppercase;
+}
+.more-title span {
+  display: block;
+  margin-top: 1rem;
+  color: var(--cream);
+  font-size: .46em;
+  line-height: 1.35;
+  letter-spacing: .08em;
+}
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  margin-top: 1.2rem;
+  padding: 1rem 2.2rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: .68rem;
+  transition: color .25s ease, background .25s ease, transform .25s ease;
+}
+.menu-button:hover {
+  color: var(--green-deep);
+  background: var(--gold);
+  transform: translateY(-2px);
+}
+h3 { font-size: clamp(2rem, 4vw, 2.7rem); margin-bottom: 1.2rem; }
+.eyebrow, .intro-subtitle {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  font-size: .72rem;
+}
+.intro-subtitle { font-size: .9rem; margin-top: 1.3rem; }
+.intro-message, .section-note, .closing-message {
+  color: var(--text-soft);
+  line-height: 1.9;
+  font-size: .92rem;
+}
+.intro-message { margin: 2rem auto 2.5rem; }
+.ornament {
+  width: min(340px, 75%);
+  margin: 1.6rem auto;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--gold);
+}
+.ornament span { height: 1px; flex: 1; background: var(--gold); opacity: .8; }
+.ornament b { font-size: 1.2rem; font-weight: 400; }
+.scroll-cue {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .65rem;
+  color: var(--gold);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-size: .65rem;
+  transition: opacity .2s ease;
+}
+.scroll-cue:hover { color: var(--cream); }
+.scroll-cue i { font-size: 1.5rem; font-style: normal; animation: nudge 1.6s infinite; }
+
+/* Marcos Art Déco: finos, geométricos y consistentes */
+.art-frame {
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(216, 182, 92, .48);
+  pointer-events: none;
+  z-index: 1;
+}
+.art-frame::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(216, 182, 92, .25);
+}
+.corner {
+  position: absolute;
+  color: var(--gold);
+  font-size: 2rem;
+  line-height: 1;
+  background: inherit;
+  padding: 0 5px;
+}
+.corner-tl { top: -13px; left: -9px; }
+.corner-tr { top: -13px; right: -9px; }
+.corner-bl { bottom: -13px; left: -9px; }
+.corner-br { bottom: -13px; right: -9px; }
+.frame-line { position: absolute; left: 13%; right: 13%; height: 1px; background: var(--gold); opacity: .5; }
+.frame-top { top: 13px; }
+.frame-bottom { bottom: 13px; }
+.intro-star { position: absolute; color: var(--gold); opacity: .55; z-index: 0; }
+.star-one { top: 22%; left: 17%; font-size: 1.2rem; }
+.star-two { bottom: 22%; right: 17%; font-size: 1.7rem; }
+
+.menu-list, .simple-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem auto 0;
+}
+.menu-list { width: min(560px, 100%); text-align: left; }
+.menu-list li {
+  display: block;
+  border-bottom: 1px solid rgba(216, 182, 92, .28);
+  color: var(--cream);
+  font-family: var(--title-font);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+.menu-list details { width: 100%; }
+.menu-list summary {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .75rem .2rem;
+  cursor: pointer;
+  list-style: none;
+}
+.menu-list summary::-webkit-details-marker { display: none; }
+.menu-list summary em {
+  margin-left: auto;
+  color: var(--gold);
+  font-family: var(--body-font);
+  font-size: .65rem;
+  font-style: normal;
+  letter-spacing: .12em;
+}
+.menu-list summary i {
+  width: 1rem;
+  color: var(--gold);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  font-style: normal;
+  text-align: center;
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1);
+}
+.menu-list details[open] summary i { transform: rotate(45deg); }
+.menu-list details p {
+  margin: 0;
+  padding: 0 .2rem .9rem;
+  color: var(--text-soft);
+  font-family: var(--body-font);
+  font-size: .82rem;
+  line-height: 1.7;
+  animation: dish-description-in .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes dish-description-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.featured-dish { margin: 3rem auto 0; max-width: 520px; }
+.dish-number { color: var(--gold); font-family: var(--title-font); font-size: 2.5rem; }
+.dish-name { color: var(--cream); font-family: var(--title-font); font-size: clamp(2rem, 5vw, 3.3rem); margin: .7rem 0; }
+.dish-description { color: var(--text-soft); font-size: .85rem; line-height: 1.8; }
+.mini-ornament { color: var(--gold); letter-spacing: .5rem; margin-top: 2rem; }
+.line-art { color: var(--gold); opacity: .85; }
+.sprig { width: 145px; margin: 2.3rem auto 0; }
+.sprig svg, .christmas-tree svg { width: 100%; height: auto; }
+.sprig path, .christmas-tree path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.star-art { font-size: 4rem; margin-top: 2rem; }
+.christmas-tree { width: 85px; margin: 2.2rem auto 0; }
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 6vw, 4rem);
+  margin: 2.5rem auto 1rem;
+  max-width: 650px;
+}
+.simple-list li { color: var(--cream); font-family: var(--title-font); font-size: 1.35rem; padding: .35rem 0; }
+.closing-ornament { margin-top: 2.6rem; }
+.closing-message { margin: 1.5rem 0; }
+.signature { font-size: 2.8rem; font-style: italic; margin: 1rem 0 0; }
+
+/* Navegación lateral */
+.side-nav {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: block;
+  transition: transform .25s, background .25s;
+}
+.nav-dot.active { background: var(--gold); transform: scale(1.45); }
+
+/* Aparición progresiva */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+@media (max-width: 600px) {
+  .menu-section { padding: 5rem 1.25rem; min-height: 100svh; }
+  .art-frame { inset: 12px; }
+  .side-nav { right: 13px; gap: 11px; }
+  .nav-dot { width: 7px; height: 7px; }
+  .section-content { padding: 1.5rem .6rem; }
+  .two-columns { gap: 1rem; }
+  .simple-list li { font-size: 1.15rem; }
+  .eyebrow { letter-spacing: .19em; font-size: .62rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+
+/* PALETA DE COLORES - COMIDA DE NAVIDAD */
+
+.section-intro {
+    background-color: #243B4A;
+}
+
+.section-starters {
+    background-color: #365A61;
+}
+
+.section-first {
+    background-color: #815247;
+}
+
+.section-second {
+    background-color: #674653;
+}
+
+.section-dessert {
+    background-color: #303B50;
+}
+.simple-list li { color: var(--cream); font-family: var(--title-font); font-size: 1.35rem; padding: .35rem 0; }
+.closing-ornament { margin-top: 2.6rem; }
+.closing-message { margin: 1.5rem 0; }
+.signature {
+  font-family: "Satisfy", "Brush Script MT", cursive;
+  font-size: 1.8rem;
+  font-style: italic;
+  margin: 1rem 0 0;
+}
+.signature-image {
+  display: block;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin: 1rem auto 0;
+}
